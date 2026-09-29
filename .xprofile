@@ -1,0 +1,5 @@
+[ -r "$HOME/.config/zsh/.zshenv" ] && . "$HOME/.config/zsh/.zshenv"
+export GTK2_RC_FILES="$XDG_CONFIG_HOME/gtk-2.0/gtkrc"
+if [ -r "$XDG_CONFIG_HOME/X11/xresources" ]; then
+  xrdb -merge "$XDG_CONFIG_HOME/X11/xresources"
+fi

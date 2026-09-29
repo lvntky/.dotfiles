@@ -1,4 +1,3 @@
-# i3status — lean & readable, with sane thresholds
 general {
     colors = true
     interval = 1
@@ -7,23 +6,19 @@ general {
     color_bad = "#ff0000"
 }
 
-# ---- ORDER (left→right) ----
-order += "ethernet enp3s0"        # change iface name
-order += "wireless wlp2s0"        # change iface name
+order += "ethernet _first_"
+order += "wireless _first_"
 order += "battery all"
 order += "memory"
 order += "disk /"
-#order += "disk /home"
-order += "read_file Updates"
 order += "tztime local"
 
-# ---- MODULES ----
-ethernet enp3s0 {
+ethernet _first_ {
     format_up = "LAN: %ip"
     format_down = "LAN: down"
 }
 
-wireless wlp2s0 {
+wireless _first_ {
     format_up = "WiFi: %essid %quality %ip"
     format_down = "WiFi: down"
 }
@@ -31,10 +26,10 @@ wireless wlp2s0 {
 battery all {
     format = "%status %percentage"
     format_down = "No battery"
-    status_chr = "CHR:"         # charging
-    status_bat = "BAT:"         # discharging
-    status_unk = "UNK:"         # unknown
-    status_full = "FULL"        # full
+    status_chr = "CHR:"
+    status_bat = "BAT:"
+    status_unk = "UNK:"
+    status_full = "FULL"
     low_threshold = 15
     threshold_type = percentage
     hide_seconds = true

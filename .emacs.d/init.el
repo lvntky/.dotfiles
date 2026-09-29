@@ -140,8 +140,6 @@
 
 (load-theme 'modus-vivendi t)
 
-(add-to-list 'default-frame-alist '(font . "Martian Mono-16"))
-
 (defun lk/pick-font (candidates fallback)
   (or (seq-find (lambda (f) (member f (font-family-list))) candidates)
       fallback))
@@ -201,9 +199,9 @@
 ;; ============================================================================
 
 (setq treesit-language-source-alist
-      '((c "https://github.com/tree-sitter/tree-sitter-c")
-        (cpp "https://github.com/tree-sitter/tree-sitter-cpp")
-        (python "https://github.com/tree-sitter/tree-sitter-python")))
+      '((c "https://github.com/tree-sitter/tree-sitter-c" "v0.23.4")
+        (cpp "https://github.com/tree-sitter/tree-sitter-cpp" "v0.23.4")
+        (python "https://github.com/tree-sitter/tree-sitter-python" "v0.23.6")))
 
 (defun lk/treesit-install-grammars ()
   (interactive)
@@ -214,10 +212,11 @@
         (treesit-install-language-grammar lang)))))
 
 (when (and (fboundp 'treesit-available-p) (treesit-available-p))
-  (dolist (pair '((c-mode . c-ts-mode)
-                  (c++-mode . c++-ts-mode)
-                  (python-mode . python-ts-mode)))
-    (add-to-list 'major-mode-remap-alist pair)))
+  (dolist (spec '((c-mode c-ts-mode c)
+                  (c++-mode c++-ts-mode cpp)
+                  (python-mode python-ts-mode python)))
+    (when (treesit-language-available-p (nth 2 spec))
+      (add-to-list 'major-mode-remap-alist (cons (nth 0 spec) (nth 1 spec))))))
 
 (setq c-ts-mode-indent-offset 4
       c-ts-mode-indent-style 'linux)

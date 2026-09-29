@@ -1,62 +1,55 @@
-# XDG Base Directories
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_STATE_HOME="$HOME/.local/state"
 
-# Rust
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
 export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 
-# Go
 export GOPATH="$XDG_DATA_HOME/go"
 export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
 
-# Python
-export PYTHONSTARTUP="$XDG_CONFIG_HOME/python/pythonrc"
 export PYTHONPYCACHEPREFIX="$XDG_CACHE_HOME/python"
-export VIRTUAL_ENV_HOME="$XDG_DATA_HOME/venvs"   # kendi konvansiyon
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+export PYLINTHOME="$XDG_CACHE_HOME/pylint"
+export VIRTUAL_ENV_HOME="$XDG_DATA_HOME/venvs"
 export IPYTHONDIR="$XDG_CONFIG_HOME/ipython"
 export JUPYTER_CONFIG_DIR="$XDG_CONFIG_HOME/jupyter"
 
-# C / build araçları
 export CCACHE_DIR="$XDG_CACHE_HOME/ccache"
-export CONAN_USER_HOME="$XDG_DATA_HOME"           # conan kullanıyorsan
-export CMAKE_USER_PRESET_FILE="$XDG_CONFIG_HOME/cmake/presets.json"
+export CONAN_HOME="$XDG_DATA_HOME/conan2"
 
-# GPG
 export GNUPGHOME="$XDG_DATA_HOME/gnupg"
-
-# Docker
 export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
-
-# wget
 export WGETRC="$XDG_CONFIG_HOME/wget/wgetrc"
-
-# less
 export LESSHISTFILE="$XDG_STATE_HOME/less/history"
-export LESSKEY="$XDG_CONFIG_HOME/less/lesskey"
-
-# npm / node
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export NODE_REPL_HISTORY="$XDG_STATE_HOME/node/repl_history"
-
-# GDB
 export GDBHISTFILE="$XDG_STATE_HOME/gdb/history"
+export DEBUGINFOD_URLS="https://debuginfod.fedoraproject.org"
 
-# Gerekli dizinleri oluştur
-mkdir -p \
-  "$XDG_CONFIG_HOME" \
-  "$XDG_DATA_HOME" \
-  "$XDG_CACHE_HOME" \
-  "$XDG_STATE_HOME" \
-  "$XDG_STATE_HOME/less" \
-  "$XDG_STATE_HOME/node" \
-  "$XDG_STATE_HOME/gdb" \
-  "$XDG_CACHE_HOME/python" \
-  "$XDG_CACHE_HOME/go" \
-  "$XDG_CONFIG_HOME/python" \
-  "$XDG_CONFIG_HOME/npm" \
-  "$XDG_CONFIG_HOME/wget" \
-  "$XDG_CONFIG_HOME/less"
-. "/home/levent/.local/share/cargo/env"
+if [ -r "$XDG_CONFIG_HOME/valgrind/default.supp" ]; then
+  export VALGRIND_OPTS="--suppressions=$XDG_CONFIG_HOME/valgrind/default.supp"
+fi
+
+_path_prepend() {
+  [ -d "$1" ] || return 0
+  case ":$PATH:" in
+    *":$1:"*) ;;
+    *) PATH="$1:$PATH" ;;
+  esac
+}
+_path_prepend "$GOPATH/bin"
+_path_prepend "$CARGO_HOME/bin"
+_path_prepend /usr/lib64/ccache
+_path_prepend "$HOME/.local/bin"
+unset -f _path_prepend
+export PATH
+
+for _d in "$XDG_DATA_HOME" "$XDG_CACHE_HOME/zsh" "$XDG_CACHE_HOME/python" "$XDG_STATE_HOME/zsh" \
+          "$XDG_STATE_HOME/less" "$XDG_STATE_HOME/node" "$XDG_STATE_HOME/gdb" \
+          "$XDG_STATE_HOME/python"; do
+  [ -d "$_d" ] || mkdir -p "$_d"
+done
+unset _d
+[ -d "$GNUPGHOME" ] || mkdir -m 700 "$GNUPGHOME"

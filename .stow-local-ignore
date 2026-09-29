@@ -1,11 +1,16 @@
 ^/\.git$
 ^/\.gitignore$
 ^/\.stow-local-ignore$
+^/\.stowrc$
 ^/README.*
 ^/LICENSE.*
 ^/current\.png$
-^/\.config/\.personal-installation-scripts$
+^/bootstrap\.sh$
 ^/\.config/systemd/user/.*\.wants$
+^/\.config/tmux/plugins$
+^/\.emacs\.d/(elpa|eln-cache|tree-sitter|auto-save-list|var|transient|\.cache)$
+^/\.emacs\.d/(history|places|recentf|custom\.el)$
+^/\.local/share/oh-my-zsh$
 \.zcompdump.*
 \.zwc$
 .+~

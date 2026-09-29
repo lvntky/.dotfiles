@@ -1,5 +1,5 @@
 [Unit]
-Description=rclone bisync every 55 minutes
+Description=rclone bisync every 25 minutes
 
 [Timer]
 OnBootSec=2min

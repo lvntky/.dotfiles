@@ -36,6 +36,7 @@ exec --no-startup-id nm-applet
 
 # picom
 exec --no-startup-id picom -b --config ~/.config/picom/picom.conf
+exec --no-startup-id systemctl --user import-environment DISPLAY XAUTHORITY && systemctl --user restart redshift.service
 
 
 # Use pactl to adjust volume in PulseAudio.
@@ -193,7 +194,7 @@ bar {
         status_command i3status -c ~/.config/i3status/config
 }
 
-exec --no-startup-id feh --no-fehbg --bg-scale /home/levent/Pictures/forest.png
+exec --no-startup-id feh --no-fehbg --bg-scale ~/.local/share/backgrounds/forest.png
 
 # Brightness control with simpler notifications
 bindsym XF86MonBrightnessUp exec --no-startup-id "brightnessctl set +10% && BRIGHT=$(brightnessctl info | grep -oP '\\(\\K[0-9]+(?=%)') && notify-send -r 8888 -t 1500 'Brightness' 'Level: '$BRIGHT'%' -h int:value:$BRIGHT"
