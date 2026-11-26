@@ -1,2 +1,5 @@
 - .git/**
 - .git
+- **/vendor/**
+- **/.git/**
+- **/build/**

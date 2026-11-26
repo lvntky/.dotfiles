@@ -6,4 +6,6 @@ ConditionPathIsDirectory=%h/Documents/Master
 Type=oneshot
 StateDirectory=rclone
 ExecCondition=/usr/bin/nm-online -q -t 30
-ExecStart=/usr/bin/rclone bisync gdrive:Master %h/Documents/Master --filters-file %h/.config/rclone/master-bisync.filter --create-empty-src-dirs --resilient --recover --max-lock 2m --conflict-resolve newer --log-file %S/rclone/bisync.log --log-level INFO
+ExecStart=/usr/bin/rclone bisync gdrive:Master %h/Documents/Master --filters-file %h/.config/rclone/master-bisync.filter --create-empty-src-dirs --resilient --recover --max-lock 2m --conflict-resolve newer --log-level NOTICE --stats 0
+Nice=10
+IOSchedulingClass=idle
